@@ -1,7 +1,7 @@
 # NanoCore
 porting the iPod nano 1st generation to python
 
-current release : v2.0.0
+current release : v2.1.0
 
 ---------------
 ## what works, and what doesn't

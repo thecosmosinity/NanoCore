@@ -4,6 +4,10 @@ porting the iPod nano 1st generation to python
 current release : v2.1.0
 
 ---------------
+
+## go to the wiki for everything you need to start using NanoCore!
+
+---------------
 ## what works, and what doesn't
 
 - currently, only retailOS boots, no iPod Diagnostics (will be fixed in a later build)

@@ -10,7 +10,8 @@ current release : v2.1.1
 
 ## what works, and what doesn't
 
-- currently, only retailOS boots, no iPod Diagnostics (will be fixed in a later build)
+- currently, only retailOS boots
+- iPod diagnostics (most tests, refer to wiki)
 - force rebooting
 - a bit of hardware acceleration
 
@@ -19,16 +20,14 @@ current release : v2.1.1
 
 - currently, i'm going to work on
 
-1. making the click wheel actually a nano click wheel (thanks u/Old-Cheesecake-4104 :) )
-2. lying to iTunes and MAYBE fixing syncing over a fake USB connection
-3. audio (the final boss)
-4. and iPod diagnostics
+1. lying to iTunes and MAYBE fixing syncing over a fake USB connection
+2. audio (the final boss)
 
 ---------------
 ## why NanoCore?
 
 - this is the ONLY user-friendly emulator for the iPod Nano 1st generation
-- we have REAL semi-hardware acceleration
+- we have REAL hardware acceleration
 - we actually have a wiki, and frequent updates (hopefully, forever!)
 
 ---------------

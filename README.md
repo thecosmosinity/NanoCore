@@ -5,6 +5,15 @@ current release : v3.0.0
 
 ---------------
 
+here's a preview -->
+<img width="459" height="758" alt="ipod playing music" src="https://github.com/user-attachments/assets/23628b0a-ed76-429d-b9ce-37f0268fb8fc" />
+<img width="425" height="746" alt="ipod in diagnostic mode" src="https://github.com/user-attachments/assets/47767362-60a2-41c2-8b54-9f59921adb4d" />
+<img width="457" height="766" alt="about menu" src="https://github.com/user-attachments/assets/5376157a-20fe-459f-9e9e-27869acc36e5" />
+<img width="426" height="741" alt="main menu" src="https://github.com/user-attachments/assets/760a9ef2-3a45-4201-9cb8-2f3f97809e2d" />
+
+
+---------------
+
 ## go to the wiki for everything you need to start using NanoCore!
 
 

@@ -1,7 +1,7 @@
 # NanoCore
 porting the iPod nano 1st generation to python
 
-current release : v2.1.1
+current release : v3.0.0
 
 ---------------
 
@@ -13,21 +13,23 @@ current release : v2.1.1
 - currently, only retailOS boots
 - iPod diagnostics (most tests, refer to wiki)
 - force rebooting
-- a bit of hardware acceleration
+- pretty good hardware acceleration
+- boots cloned iPod disks
 
 ---------------
 ## what's next?
 
 - currently, i'm going to work on
 
-1. lying to iTunes and MAYBE fixing syncing over a fake USB connection
-2. audio (the final boss)
+1. fixing the fake itunes sync
+2. making audio smoother
 
 ---------------
 ## why NanoCore?
 
 - this is the ONLY user-friendly emulator for the iPod Nano 1st generation
 - we have REAL hardware acceleration
+- real audio (including clicker, and songs!)
 - we actually have a wiki, and frequent updates (hopefully, forever!)
 
 ---------------
@@ -39,4 +41,5 @@ testing, and some of the patches like the old MMIO stubbing were fixed by Claude
 
 1. the portalplayer firmware emulation
 2. booting retailOS (old version was looping, didn't boot)
+3. patching audio
 and some other misc. patches

@@ -35,5 +35,5 @@ If the report is accepted, we'll work on a fix, release it, and credit you if yo
 
 ## Known Security Considerations
 
-- **USB sync (`--usb`)** starts a USB/IP server on TCP port 3240. It listens on all network interfaces and has no authentication, so other devices on your network may be able to read or change the emulated iPod's disk. Only use it on a network you trust, or block the port with a firewall.
+- **USB sync (`--usb`)** starts a USB/IP server on TCP port 3240 with no authentication. By default it only accepts connections from your own computer. Using `--usb-host 0.0.0.0` exposes the emulated iPod's disk to your network, so only do that on a network you trust.
 - **Firmware and disk images** run or are parsed by NanoCore. Only use files from sources you trust.

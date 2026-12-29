@@ -31,7 +31,19 @@ python3 main.py
 Check the [wiki](../../wiki) for `--volume`, `--boot-keys`, `--usb`, `--headless`, and every other flag.
 
 ---
+## System Requirements
+### Required
+Anything that runs python!
 
+### Recommended
+- As NanoCore's emulation depends purely on your CPU performance, these CPU's (mobile) are what ran it without any slowdowns or hiccups
+
+- i7-8665u
+- i5-8th gen
+- i5-1135G7
+
+
+---
 ## Status
 
 ### Works

@@ -3,7 +3,7 @@
 
 The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly by vibing with Claude Sonnet, somehow still booting real firmware.
 
-**Current release:** `v3.0.2` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
+**Current release:** `v3.1.0` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
 
 ---
 
@@ -37,19 +37,19 @@ Check the [wiki](../../wiki) for `--volume`, `--boot-keys`, `--usb`, `--headless
 - Diagnostics mode (most tests; see the wiki for caveats)
 - Force rebooting (`Select + Menu` hold, plus reboot delay/hold tuning)
 - Audio output (clicker and songs, though still a bit choppy)
-- Hardware acceleration (a big step up from earlier builds)
+- REAL Hardware acceleration (a big step up from earlier builds)
 
 ### Doesn't / Rough Edges
 - Only retailOS boots right now
-- Fake iTunes sync over USB/IP still needs work
-- Audio smoothing is ongoing
+- Rockbox support is pending...
 
 ---
 
 ## Roadmap (v3.x)
 
-1. Fix the fake iTunes / USB/IP sync flow
-2. Smooth out choppy audio playback
+1. Smooth out choppy audio playback
+2. iPodloader2 booting
+3. Rockbox booting
 
 ---
 

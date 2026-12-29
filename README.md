@@ -63,4 +63,4 @@ Check the [wiki](../../wiki) for `--volume`, `--boot-keys`, `--usb`, `--headless
 
 ## AI / Vibe-Coding Disclosure
 
-Most of this repo was generated and iterated on with **Claude Sonnet**—including a lot of the heavy lifting around PortalPlayer firmware/MMIO stubs, getting retailOS past boot loops, and audio patches. Expect rough edges and weird hacks in the diffs.
+Most of this repo was generated and iterated on with **Claude Sonnet**, including a lot of the heavy lifting around PortalPlayer firmware/MMIO stubs, getting retailOS past boot loops, and audio patches. Expect rough edges and weird hacks in the diffs.

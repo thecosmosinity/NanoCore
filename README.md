@@ -1,6 +1,8 @@
 # NanoCore
 (formerly, bigPod)
 
+<img width="128" height="128" alt="nanocore logo" src="https://github.com/user-attachments/assets/d9d94e9c-edd1-4ae3-8fc3-69f887c81023" />
+
 The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly by vibing with Claude Sonnet, somehow still booting real firmware.
 
 **Current release:** `v3.1.0` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)

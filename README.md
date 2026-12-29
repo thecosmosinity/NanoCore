@@ -60,6 +60,8 @@ Check the [wiki](../../wiki) for `--volume`, `--boot-keys`, `--usb`, `--headless
 - Actually has a UI, click-wheel controls, audio, and a CLI wiki instead of just raw register dumps
 - Supports real audio output (including WAV capture) and configurable volume (`--volume`)
 - Actively iterated on with tagged releases
+- Quite frankly, the ONLY iPod nano 1st generation emulator
+- Every switch and patch is documented throughly
 
 ---
 

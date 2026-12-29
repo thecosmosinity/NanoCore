@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-Only v3.0.0 and newer receive security fixes.
+Only v3.1.0 and newer receive security fixes.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 3.0.x and newer | :white_check_mark: |
-| < 3.0   | :x:                |
+| 3.1.x and newer | :white_check_mark: |
+| < 3.1   | :x:                |
 
 If you're on an older release, please upgrade before reporting a problem.
 
@@ -35,5 +35,4 @@ If the report is accepted, we'll work on a fix, release it, and credit you if yo
 
 ## Known Security Considerations
 
-- **USB sync (`--usb`)** starts a USB/IP server on TCP port 3240 with no authentication. By default it only accepts connections from your own computer. Using `--usb-host 0.0.0.0` exposes the emulated iPod's disk to your network, so only do that on a network you trust.
 - **Firmware and disk images** run or are parsed by NanoCore. Only use files from sources you trust.

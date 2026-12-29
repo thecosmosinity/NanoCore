@@ -6,7 +6,7 @@ The firmware decodes songs itself. DMA moves the samples to I2S, the volume come
 Workarounds, both tied to iPod software 1.3.1, are in `import/fixes.py`: the song sample count runs about 10x fast
 (root cause unknown), and the two cores' busy-waits are cut short so playback is fast enough.
 
-Add songs with `python3 sync_songs.py FOLDER` (NanoCore closed). See CHANGELOG.md.
+Add songs with `python3 sync_songs.py FOLDER` (NanoCore closed). 
 
 ## Open: AAC is silent (investigation notes, 20 s test file, `add_songs.py --keep`)
 "Now Playing" stays at 0:00 and nothing reaches the DMA. What happens, in order:

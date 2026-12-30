@@ -37,11 +37,10 @@ Anything that runs python!
 
 ### Recommended
 - As NanoCore's emulation depends purely on your CPU performance, these CPU's (mobile) are what ran it without any slowdowns or hiccups
-
 - i7-8665u
-- i5-8th gen
+- i5-8th gen (any)
 - i5-1135G7
-
+- Basically, any post 6th gen intel CPU will run it find (i don't use amd so no opinion)
 
 ---
 ## Status
@@ -61,9 +60,7 @@ Anything that runs python!
 
 ## Roadmap (v3.x)
 
-1. Smooth out choppy audio playback
-2. iPodloader2 booting
-3. Rockbox booting
+Check out [what's next! in this text file](https://github.com/thecosmosinity/NanoCore/blob/main/whatsnext.txt)
 
 ---
 

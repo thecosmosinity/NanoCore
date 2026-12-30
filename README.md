@@ -11,8 +11,8 @@ The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly
 
 ## Preview
 
+<img height="450" alt="image" src="https://github.com/user-attachments/assets/89727c46-53e6-4a47-87e9-d11d7c88a897" />
 <img height="450" alt="Screenshot 2026-12-30 015934" src="https://github.com/user-attachments/assets/694ab998-c130-4c33-985c-f1425091e41a" />
-<img height="450" alt="Screenshot 2026-12-30 015855" src="https://github.com/user-attachments/assets/0d6bc315-2af1-4b35-9575-2d895b7d0fab" />
 <img height="450" alt="Screenshot 2026-12-30 020444" src="https://github.com/user-attachments/assets/fa12f806-9770-4c8d-b673-212926aaae99" />
 <img height="450" alt="Screenshot 2026-12-30 020407" src="https://github.com/user-attachments/assets/d0cb81ff-1fbf-4b54-8229-0f1be6dfddeb" />
 <img height="450" alt="Screenshot 2026-12-30 020314" src="https://github.com/user-attachments/assets/6b5740f4-dd64-4b27-84e4-e880942f9d16" />

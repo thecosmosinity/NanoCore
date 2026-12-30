@@ -5,21 +5,35 @@
 
 The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly by vibing with Claude Sonnet, somehow still booting real firmware.
 
-**Current release:** `v3.1.2` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
+**Current release:** `v4.0.0` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
 
 ---
 
 ## Preview
 
 <img height="450" alt="image" src="https://github.com/user-attachments/assets/89727c46-53e6-4a47-87e9-d11d7c88a897" />
+<img height="450" alt="Screenshot 2026-12-30 132059" src="https://github.com/user-attachments/assets/14be9c1e-dd19-4913-a608-5b4b7c09e648" />
 <img height="450" alt="Screenshot 2026-12-30 015934" src="https://github.com/user-attachments/assets/694ab998-c130-4c33-985c-f1425091e41a" />
 <img height="450" alt="Screenshot 2026-12-30 020444" src="https://github.com/user-attachments/assets/fa12f806-9770-4c8d-b673-212926aaae99" />
 <img height="450" alt="Screenshot 2026-12-30 020407" src="https://github.com/user-attachments/assets/d0cb81ff-1fbf-4b54-8229-0f1be6dfddeb" />
-<img height="450" alt="Screenshot 2026-12-30 020314" src="https://github.com/user-attachments/assets/6b5740f4-dd64-4b27-84e4-e880942f9d16" />
 <img height="450" alt="Screenshot 2026-12-30 020022" src="https://github.com/user-attachments/assets/5b5590ef-dd05-408c-9fe6-8f98aef80be6" />
 
 ---
+## Status
 
+### Works
+- Boots retailOS, rockbox (through ipodloader2) and cloned iPod disk images
+- Diagnostics mode (most tests; see the wiki for caveats)
+- Force rebooting (`Select + Menu` hold, plus reboot delay/hold tuning)
+- Audio output (clicker and songs, though still a bit choppy)
+- REAL Hardware acceleration (a big step up from earlier builds)
+
+### Doesn't / Rough Edges
+- Rockbox is unstable, still needs work
+- iPodLinux support is planned for v5.0.0
+
+
+---
 ## Quick Start
 
 Drop your firmware dumps into `firmware/` (`osos.fw`, `rom.bin`, `rsrc.fw` as needed), then run:
@@ -42,23 +56,8 @@ Anything that runs python!
 - i5-1135G7
 - Basically, any post 6th gen intel CPU will run it find (i don't use amd so no opinion)
 
----
-## Status
 
-### Works
-- Boots retail OSOS and cloned iPod disk images
-- Diagnostics mode (most tests; see the wiki for caveats)
-- Force rebooting (`Select + Menu` hold, plus reboot delay/hold tuning)
-- Audio output (clicker and songs, though still a bit choppy)
-- REAL Hardware acceleration (a big step up from earlier builds)
-
-### Doesn't / Rough Edges
-- Only retailOS boots right now
-- Rockbox support is pending...
-
----
-
-## Roadmap (v3.x)
+## Roadmap (v4.x)
 
 Check out [what's next! in this text file](https://github.com/thecosmosinity/NanoCore/blob/main/whatsnext.txt)
 

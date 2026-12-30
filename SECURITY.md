@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-Only v3.1.0 and newer receive security fixes.
+Only v4.0.0 and newer receive security fixes.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 3.1.x and newer | :white_check_mark: |
-| < 3.1   | :x:                |
+| 4.x.x and newer | :white_check_mark: |
+| < 4   | :x:                |
 
 If you're on an older release, please upgrade before reporting a problem.
 

@@ -1,18 +1,17 @@
 things to fix in nanocore
 v-.-.- -> task -> done DD/MM/YYYY
 (this is a roadmap, i may delay releases/add misc bug patches in between if its SUPER major)
-
+MBC = may be canceled
 
 v3.1.1 -> boot ipodloader2, --boot-custom boot arg -> done 29-12-2026 
 v3.1.2 -> ui, make it a real replica of ipod nano 1g -> done 30-12-2026
-v3.1.3 -> hold switch
-v3.1.4 -> live LCD screenshot hotkey + mute/piezo toggle in import/ui.py
+(v3.2.0) -> v3.1.3 -> hold switch v3.1.4 -> live LCD screenshot hotkey (merged to v3.2.0) -> done 30-12-2026
 
-v4.0.0 -> boot rockbox
-v4.0.1 -> heavy testing and misc patches
-v4.0.2 -> Guard 0x1714D4 stub in main.py (instruction/OS gate so it skips Rockbox/Linux)
-v4.0.3 -> Polish --boot direct for faster kernel/bootloader iteration
-v4.0.4 -> Rockbox hardware accel
+v4.0.0 -> boot rockbox -> done 30-12-2026
+v4.0.1 -> heavy testing (rockbox) and misc patches
+v4.0.2 -> Guard 0x1714D4 stub in main.py (instruction/OS gate so it skips Rockbox/Linux) (not really required, may be canceled!)
+v4.0.3 -> Polish --boot direct for faster kernel/bootloader iteration 
+v4.0.4 -> Rockbox hardware accel (already pretty good, MBC)
 v4.0.5 -> Fix FlashScan post-test input lockup (restore Menu/key handling)
 v4.0.6 -> Unmapped MMIO read/write strict logger (pc, addr, size, value)
 

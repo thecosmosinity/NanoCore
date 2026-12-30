@@ -1,10 +1,10 @@
 things to fix in nanocore
 v-.-.- -> task -> done DD/MM/YYYY
-
+(this is a roadmap, i may delay releases/add misc bug patches in between if its SUPER major)
 
 
 v3.1.1 -> boot ipodloader2, --boot-custom boot arg -> done 29-12-2026 
-v3.1.2 -> ui, make it a real replica of ipod nano 1g
+v3.1.2 -> ui, make it a real replica of ipod nano 1g -> done 30-12-2026
 v3.1.3 -> hold switch
 v3.1.4 -> live LCD screenshot hotkey + mute/piezo toggle in import/ui.py
 

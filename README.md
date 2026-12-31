@@ -11,7 +11,7 @@ The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly
 
 ## Preview
 
-<img height="450" alt="image" src="https://github.com/user-attachments/assets/89727c46-53e6-4a47-87e9-d11d7c88a897" />
+<img height="450" alt="image" src="https://github.com/user-attachments/assets/97c1f584-6c68-412c-9048-2f721977b743" />
 <img height="450" alt="Screenshot 2026-12-30 132059" src="https://github.com/user-attachments/assets/14be9c1e-dd19-4913-a608-5b4b7c09e648" />
 <img height="450" alt="Screenshot 2026-12-30 015934" src="https://github.com/user-attachments/assets/694ab998-c130-4c33-985c-f1425091e41a" />
 <img height="450" alt="Screenshot 2026-12-30 020444" src="https://github.com/user-attachments/assets/fa12f806-9770-4c8d-b673-212926aaae99" />
@@ -76,3 +76,11 @@ Check out [what's next! in this text file](https://github.com/thecosmosinity/Nan
 ## AI / Vibe-Coding Disclosure
 
 Most of this repo was generated and iterated on with **Claude Sonnet**, including a lot of the heavy lifting around PortalPlayer firmware/MMIO stubs, getting retailOS past boot loops, and audio patches. Expect rough edges and weird hacks in the diffs.
+
+---
+
+## Acknowledgements
+
+- A huge Thank You! To the rockbox team for their documentation
+- The folks over in the iPoddities and iPod Nano Hacking Discord servers for their feedback
+- And of course, Claude :)

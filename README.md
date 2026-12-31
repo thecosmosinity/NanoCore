@@ -5,7 +5,7 @@
 
 The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly by vibing with Claude Sonnet, somehow still booting real firmware.
 
-**Current release:** `v4.0.1` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
+**Current release:** `v4.0.2` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
 
 ---
 

@@ -56,11 +56,6 @@ Anything that runs python!
 - i5-1135G7
 - Basically, any post 6th gen intel CPU will run it find (i don't use amd so no opinion)
 
-
-## Roadmap (v4.x)
-
-Check out [what's next! in this text file](https://github.com/thecosmosinity/NanoCore/blob/main/whatsnext.txt)
-
 ---
 
 ## Why NanoCore?

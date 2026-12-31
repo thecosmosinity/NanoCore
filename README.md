@@ -1,4 +1,4 @@
-# NanoCore
+# [NanoCore](https://thecosmosinity.github.io/NanoCore/)
 (formerly, bigPod)
 
 <img width="128" height="128" alt="nanocore logo" src="https://github.com/user-attachments/assets/d9d94e9c-edd1-4ae3-8fc3-69f887c81023" />

@@ -54,7 +54,7 @@ Anything that runs python!
 - i7-8665u
 - i5-8th gen (any)
 - i5-1135G7
-- Basically, any post 6th gen intel CPU will run it find (i don't use amd so no opinion)
+- Basically, any post 6th gen intel CPU will run it fine! (i don't use amd so no opinion)
 
 ---
 

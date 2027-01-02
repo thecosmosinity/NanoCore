@@ -5,7 +5,7 @@
 
 The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly by vibing with Claude Sonnet, somehow still booting real firmware.
 
-**Current release:** `v4.0.2` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
+**Current release:** `v5.0.0` | **Docs:** [here!](https://github.com/thecosmosinity/NanoCore/wiki)
 
 ---
 
@@ -22,7 +22,7 @@ The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly
 ## Status
 
 ### Works
-- Boots retailOS, rockbox (through ipodloader2) and cloned iPod disk images
+- Boots retailOS, rockbox, and iPodLinux! (experimental (both through ipodloader2) and cloned iPod disk images
 - Diagnostics mode (most tests; see the wiki for caveats)
 - Force rebooting (`Select + Menu` hold, plus reboot delay/hold tuning)
 - Audio output (clicker and songs, though still a bit choppy)
@@ -30,8 +30,8 @@ The **ONLY** iPod nano 1st generation (PP5022C) emulator in Python, built mostly
 
 ### Doesn't / Rough Edges
 
-- iPodLinux support is planned for v5.0.0
 - Podzilla support is planned for v5.1.0
+- Heavy testing to make sure everything is as stable as can be
 
 ---
 ## Quick Start
@@ -61,7 +61,7 @@ Anything that runs python!
 ## Why NanoCore?
 
 - Actually has a UI, click-wheel controls, audio, and a CLI wiki instead of just raw register dumps
-- Boots the REAL retailOS and Rockbox that is on REAL iPod Nanos
+- Boots the REAL retailOS, Rockbox and iPodLinux that are on REAL iPod Nanos
 - Supports real audio output (including WAV capture) and configurable volume (`--volume`)
 - Actively iterated on with tagged releases
 - Quite frankly, the ONLY iPod nano 1st generation emulator

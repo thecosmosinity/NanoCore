@@ -3,9 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NanoCore</title>
+  <title>NanoCore: iPod nano Systems Architecture</title>
   <link rel="icon" type="image/png" href="rcs/icon.png" />
   <style>
+    /* ==========================================================================
+       NanoCore — Luminous Frutiger Aero / Apple Aqua Glass Theme
+       Zero external web assets · Self-contained system typography
+       ========================================================================== */
+    :root {
+      --ink-primary: #0e1f2d;
+      --ink-secondary: #345066;
+      --ink-muted: #4b687e;
+
+      --aqua-cyan: #00b4d8;
+      --aqua-sky: #38bdf8;
+      --aqua-deep: #0277bd;
+      --aqua-border: #035c96;
+
+      --lime-bright: #84cc16;
+      --lime-spring: #4ade80;
+      --lime-deep: #4d9a0e;
+
+      --gold-sun: #fde047;
+      --amber-glow: #fbbf24;
+
+      --glass-shell: rgba(255, 255, 255, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --chrome-edge: rgba(140, 182, 208, 0.55);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,45 +49,148 @@
     }
 
     body {
-      font-family: "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 13px;
+      font-family: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", "Segoe UI", Tahoma, sans-serif;
+      font-size: 13.5px;
       line-height: 1.65;
-      color: #1d1d1f;
-      background: #e6e9ee linear-gradient(180deg, #cfd6e0 0%, #e7eaef 320px, #f5f6f8 100%) no-repeat;
+      color: var(--ink-primary);
       min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #d7f3fc;
+      background-image:
+        radial-gradient(ellipse 820px 540px at 12% 8%, rgba(56, 189, 248, 0.58) 0%, rgba(56, 189, 248, 0) 68%),
+        radial-gradient(ellipse 760px 500px at 88% 14%, rgba(253, 224, 71, 0.52) 0%, rgba(251, 191, 36, 0.16) 42%, rgba(253, 224, 71, 0) 72%),
+        radial-gradient(ellipse 900px 560px at 78% 82%, rgba(132, 204, 22, 0.42) 0%, rgba(74, 222, 128, 0.18) 45%, rgba(74, 222, 128, 0) 72%),
+        radial-gradient(ellipse 780px 520px at 18% 88%, rgba(0, 180, 216, 0.45) 0%, rgba(0, 180, 216, 0) 70%),
+        linear-gradient(155deg, #bfefff 0%, #e4f9ff 36%, #e8fce2 72%, #fff8d6 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
-      color: #0066cc;
+      color: #026aa7;
       text-decoration: none;
+      transition: color 0.18s ease;
     }
 
     a:hover {
+      color: #014c78;
       text-decoration: underline;
     }
 
     code {
-      font-family: Monaco, "Lucida Console", Consolas, "Courier New", monospace;
+      font-family: Monaco, "Lucida Console", Consolas, monospace;
       font-size: 11.5px;
-      background: rgba(0, 0, 0, 0.05);
-      padding: 1px 5px;
-      border-radius: 3px;
+      color: #084c61;
+      background: linear-gradient(180deg, rgba(224, 247, 255, 0.95) 0%, rgba(217, 249, 224, 0.85) 100%);
+      border: 1px solid rgba(0, 180, 216, 0.36);
+      padding: 1px 6px;
+      border-radius: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
 
+    /* ==========================================================================
+       Pure CSS Floating Bokeh & Translucent Soap-Bubble Backdrop
+       ========================================================================== */
+    .aero-bokeh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.28) 26%, rgba(56, 189, 248, 0.16) 64%, rgba(132, 204, 22, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset 0 6px 14px rgba(255, 255, 255, 0.8),
+        inset 0 -8px 18px rgba(0, 180, 216, 0.22),
+        0 8px 26px rgba(0, 150, 199, 0.14);
+      animation: aeroFloat 16s ease-in-out infinite;
+    }
+
+    .bubble.warm {
+      background:
+        radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(253, 224, 71, 0.38) 38%, rgba(251, 191, 36, 0.18) 72%, rgba(255, 255, 255, 0.08) 100%);
+      box-shadow:
+        inset 0 6px 14px rgba(255, 255, 255, 0.85),
+        0 8px 28px rgba(251, 191, 36, 0.2);
+    }
+
+    .bubble.lime {
+      background:
+        radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(132, 204, 22, 0.3) 42%, rgba(74, 222, 128, 0.18) 76%, rgba(255, 255, 255, 0.06) 100%);
+      box-shadow:
+        inset 0 6px 14px rgba(255, 255, 255, 0.82),
+        0 8px 24px rgba(132, 204, 22, 0.18);
+    }
+
+    .b1 { width: 170px; height: 170px; top: 5%; left: 3%; animation-duration: 18s; }
+    .b2 { width: 110px; height: 110px; top: 14%; right: 6%; animation-duration: 14s; animation-delay: -3s; }
+    .b3 { width: 220px; height: 220px; top: 44%; left: -45px; animation-duration: 22s; animation-delay: -7s; }
+    .b4 { width: 135px; height: 135px; bottom: 14%; right: 4%; animation-duration: 17s; animation-delay: -5s; }
+    .b5 { width: 84px; height: 84px; bottom: 26%; left: 10%; animation-duration: 15s; animation-delay: -2s; }
+    .b6 { width: 150px; height: 150px; top: 68%; right: 16%; animation-duration: 20s; animation-delay: -9s; }
+
+    @keyframes aeroFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(12px, -18px, 0) scale(1.04); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ==========================================================================
+       Main Luminous Frosted-Glass Aero Window Shell
+       ========================================================================== */
     .page-shell {
-      width: min(1080px, calc(100% - 24px));
-      margin: 20px auto 40px;
-      background: #ffffff;
-      border: 1px solid #aeb7c4;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14);
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 24px));
+      margin: 22px auto 46px;
+      background: var(--glass-shell);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 24px 64px rgba(2, 119, 189, 0.18),
+        0 4px 18px rgba(14, 31, 45, 0.08);
+      overflow: hidden;
     }
 
-    /* 2006 Apple brushed metal bar */
+    /* ==========================================================================
+       Sticky Frosted Aero Glass Topbar with Half-Shine Specular Gloss
+       ========================================================================== */
     .topbar {
-      background: linear-gradient(180deg, #f5f7fa 0%, #dfe4ec 48%, #c7ced9 52%, #dce2ea 100%);
-      border-bottom: 1px solid #8c96a4;
-      padding: 0 20px;
-      min-height: 44px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(232, 248, 255, 0.88) 49%,
+        rgba(208, 238, 250, 0.86) 51%,
+        rgba(238, 251, 255, 0.92) 100%
+      );
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border-bottom: 1px solid rgba(0, 180, 216, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        0 4px 16px rgba(2, 119, 189, 0.1);
+      padding: 0 22px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -67,17 +202,27 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: #111111;
+      padding: 8px 0;
+      color: var(--ink-primary);
       font-weight: bold;
-      font-size: 14px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+      letter-spacing: -0.015em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--aqua-deep);
     }
 
     .brand img {
-      height: 28px;
+      height: 30px;
       width: auto;
       display: block;
-      border-radius: 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(2, 119, 189, 0.2);
     }
 
     .nav {
@@ -88,38 +233,150 @@
     }
 
     .nav a {
-      color: #22252a;
+      position: relative;
+      color: var(--ink-primary);
       font-size: 12px;
       font-weight: bold;
-      padding: 5px 12px;
-      border-radius: 4px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
     }
 
     .nav a:hover {
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.72);
-      color: #000000;
-      box-shadow: inset 0 1px 1px #ffffff, 0 0 0 1px rgba(110, 118, 130, 0.45);
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(2, 80, 128, 0.6);
+      background: linear-gradient(180deg, #7be2ff 0%, #00b4d8 48%, #0284c7 52%, #38bdf8 100%);
+      border-color: rgba(2, 119, 189, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 3px 10px rgba(0, 180, 216, 0.3);
     }
 
-    /* Product Hero */
+    /* ==========================================================================
+       Glossy Aqua Gel Pill Buttons
+       ========================================================================== */
+    .aqua-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 22px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(
+        180deg,
+        #8ae6ff 0%,
+        #1cc4f0 48%,
+        #0284c7 51%,
+        #0ea5e9 88%,
+        #5cd6ff 100%
+      );
+      border: 1px solid var(--aqua-border);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(2, 82, 130, 0.35),
+        0 5px 14px rgba(2, 132, 199, 0.32);
+      text-shadow: 0 -1px 0 rgba(2, 65, 110, 0.65);
+      overflow: hidden;
+      transition: transform 0.16s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .aqua-btn::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 10px;
+      right: 10px;
+      height: 46%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .aqua-btn:hover {
+      text-decoration: none;
+      color: #ffffff;
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        0 7px 18px rgba(0, 180, 216, 0.38);
+    }
+
+    .aqua-btn:active {
+      transform: translateY(0);
+    }
+
+    .aqua-btn.silver {
+      color: var(--ink-primary);
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #eaf4fb 48%,
+        #d1e5f2 51%,
+        #e5f2fa 88%,
+        #ffffff 100%
+      );
+      border: 1px solid #8eb4cc;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 4px 12px rgba(14, 31, 45, 0.12);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .aqua-btn.silver:hover {
+      color: var(--aqua-deep);
+    }
+
+    .aqua-btn.lime {
+      color: #ffffff;
+      background: linear-gradient(
+        180deg,
+        #bef264 0%,
+        #65c928 48%,
+        #449b12 51%,
+        #5cc422 90%,
+        #86efac 100%
+      );
+      border: 1px solid #387c0e;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 5px 14px rgba(101, 201, 40, 0.32);
+      text-shadow: 0 -1px 0 rgba(24, 72, 4, 0.65);
+    }
+
+    /* ==========================================================================
+       Hero Section — Sunlit Aero Studio + Reflective Floor
+       ========================================================================== */
     .hero {
-      background: radial-gradient(circle at 50% 0%, #ffffff 0%, #eef2f6 55%, #dce2ea 100%);
-      border-bottom: 1px solid #cfd6e0;
-      padding: 52px 32px 44px;
+      position: relative;
+      padding: 54px 32px 54px;
       text-align: center;
+      border-bottom: 1px solid rgba(140, 182, 208, 0.42);
+      background:
+        radial-gradient(ellipse 680px 300px at 50% 0%, rgba(255, 255, 255, 0.92) 0%, rgba(224, 247, 255, 0.55) 54%, rgba(255, 255, 255, 0) 80%),
+        radial-gradient(ellipse 460px 240px at 84% 18%, rgba(253, 224, 71, 0.34) 0%, rgba(253, 224, 71, 0) 70%),
+        radial-gradient(ellipse 460px 240px at 16% 24%, rgba(74, 222, 128, 0.25) 0%, rgba(74, 222, 128, 0) 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(235, 249, 255, 0.5) 100%);
     }
 
     .hero-mark {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #c3cbd6;
-      color: #3c434d;
+      gap: 9px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(228, 246, 255, 0.9) 50%, rgba(214, 240, 252, 0.88) 100%);
+      border: 1px solid rgba(0, 180, 216, 0.42);
+      box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(0, 180, 216, 0.14);
+      color: #0b4c68;
       font-size: 11px;
       font-weight: bold;
       letter-spacing: 0.06em;
@@ -127,21 +384,33 @@
       margin-bottom: 18px;
     }
 
+    .hero-mark::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ecfccb 0%, #84cc16 55%, #3f7d0a 100%);
+      box-shadow: 0 0 8px rgba(132, 204, 22, 0.8);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
     .hero h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      font-weight: normal;
+      font-size: clamp(34px, 5.2vw, 52px);
+      font-weight: 300;
       letter-spacing: -0.03em;
-      color: #111317;
+      color: var(--ink-primary);
       line-height: 1.08;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
     }
 
     .hero-sub {
-      max-width: 720px;
-      margin: 0 auto 24px;
+      max-width: 730px;
+      margin: 0 auto 26px;
       font-size: 15.5px;
-      color: #4a515b;
-      line-height: 1.55;
+      color: var(--ink-secondary);
+      line-height: 1.58;
     }
 
     .hero-actions {
@@ -149,42 +418,50 @@
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
 
-    .aqua-btn {
-      display: inline-block;
-      padding: 8px 22px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: bold;
-      color: #ffffff;
-      background: linear-gradient(180deg, #7fb8ff 0%, #2c7ae8 48%, #1354ba 52%, #3a89f5 100%);
-      border: 1px solid #0e3e8d;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 8px rgba(0, 0, 0, 0.2);
-      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
-    }
-
-    .aqua-btn:hover {
-      text-decoration: none;
-      filter: brightness(1.06);
-    }
-
-    .aqua-btn.silver {
-      color: #1e232a;
-      background: linear-gradient(180deg, #ffffff 0%, #dde2ea 49%, #c5cdd8 51%, #e9edf2 100%);
-      border: 1px solid #757e8c;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
+    /* Hero Stage Frame (supports live White / Piano-Black finish toggle) */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .stage-frame {
+      position: relative;
       display: inline-block;
       max-width: 100%;
-      padding: 14px;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e8ee 100%);
-      border: 1px solid #b5beca;
-      border-radius: 10px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+      padding: 16px;
+      border-radius: 18px;
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .stage-frame.finish-white {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 247, 254, 0.92) 55%, rgba(217, 237, 248, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        0 20px 44px rgba(2, 119, 189, 0.18),
+        0 4px 14px rgba(14, 31, 45, 0.1);
+    }
+
+    .stage-frame.finish-black {
+      background: linear-gradient(160deg, #333c48 0%, #151920 45%, #090b0f 100%);
+      border: 1px solid #090b0f;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        0 22px 48px rgba(14, 31, 45, 0.34),
+        0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .stage-frame::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0) 40%);
+      pointer-events: none;
     }
 
     .stage-frame img {
@@ -193,23 +470,49 @@
       max-width: 100%;
       display: block;
       margin: 0 auto;
-      border-radius: 4px;
+      border-radius: 6px;
       border: 1px solid #2b3038;
       background: #0b0d10;
       image-rendering: pixelated;
     }
 
     .stage-caption {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #464e59;
+      margin-top: 12px;
+      font-size: 12.5px;
       font-weight: bold;
+      color: var(--ink-secondary);
+      transition: color 0.28s ease;
     }
 
-    /* Sections */
+    .stage-frame.finish-black .stage-caption {
+      color: #dbe8f4;
+    }
+
+    /* Subtle Glossy Reflection Below Hero Frame */
+    .stage-reflection {
+      width: min(440px, 78%);
+      height: 22px;
+      margin-top: 10px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(2, 132, 199, 0.24) 0%,
+        rgba(0, 180, 216, 0.1) 48%,
+        rgba(255, 255, 255, 0) 76%
+      );
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       Sections
+       ========================================================================== */
     .section {
-      padding: 46px 36px;
-      border-bottom: 1px solid #dce1e8;
+      padding: 48px 36px;
+      border-bottom: 1px solid rgba(140, 182, 208, 0.36);
+    }
+
+    .section.tinted {
+      background: linear-gradient(180deg, rgba(240, 251, 255, 0.52) 0%, rgba(244, 253, 240, 0.42) 100%);
     }
 
     .section:last-of-type {
@@ -224,107 +527,258 @@
 
     .section-header h2 {
       font-size: 28px;
-      font-weight: normal;
-      letter-spacing: -0.02em;
-      color: #14171c;
-      margin-bottom: 6px;
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      margin-bottom: 7px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .section-header p {
-      color: #555d68;
+      color: var(--ink-secondary);
       font-size: 14px;
     }
 
-    /* Product Showcase Strip (height: 500px, auto width) */
+    /* ==========================================================================
+       Gallery Showcase Strip + Glossy Scroll Buttons
+       ========================================================================== */
+    .gallery-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .scroll-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 180, 216, 0.48);
+      background: linear-gradient(180deg, #ffffff 0%, #e4f6ff 49%, #c9ecfc 51%, #eefaff 100%);
+      box-shadow: inset 0 1px 0 #ffffff, 0 3px 10px rgba(2, 119, 189, 0.14);
+      color: #0b4c68;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .scroll-arrow:hover {
+      background: linear-gradient(180deg, #8ae6ff 0%, #1cc4f0 49%, #0284c7 51%, #38bdf8 100%);
+      border-color: var(--aqua-border);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
     .showcase-strip {
       display: flex;
       gap: 20px;
       overflow-x: auto;
       padding: 6px 4px 18px;
       scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+    }
+
+    .showcase-strip::-webkit-scrollbar {
+      height: 9px;
+    }
+
+    .showcase-strip::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: var(--radius-pill);
+    }
+
+    .showcase-strip::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #7dd3fc 0%, #00b4d8 100%);
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(255, 255, 255, 0.7);
     }
 
     .showcase-item {
+      position: relative;
       flex: 0 0 auto;
       scroll-snap-align: start;
-      background: linear-gradient(180deg, #fafbfc 0%, #eef1f5 100%);
-      border: 1px solid #c5cdd8;
-      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 247, 255, 0.86) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
       padding: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 26px rgba(2, 119, 189, 0.14);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .showcase-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 14px 32px rgba(0, 180, 216, 0.24);
     }
 
     .showcase-item img {
       height: 500px;
       width: auto;
       display: block;
-      border-radius: 4px;
+      border-radius: 6px;
       border: 1px solid #2b3038;
       background: #0b0d10;
       image-rendering: pixelated;
     }
 
     .showcase-meta {
-      margin-top: 10px;
+      margin-top: 11px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 14px;
+      padding: 0 2px;
     }
 
     .showcase-title {
       font-size: 13px;
       font-weight: bold;
-      color: #16191f;
+      color: var(--ink-primary);
     }
 
     .showcase-sub {
       font-size: 12px;
-      color: #5c6572;
+      color: var(--ink-muted);
     }
 
-    /* Architecture Pillars */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .pillar {
-      background: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
-      border: 1px solid #cfd6e0;
-      border-radius: 8px;
+    /* Frosted Glass Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(14, 31, 45, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
     }
 
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      max-width: min(860px, 95vw);
+      max-height: 92vh;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 248, 255, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 28px 64px rgba(14, 31, 45, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lightbox-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--ink-primary);
+    }
+
+    .lightbox-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .lightbox-panel img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      border-radius: 6px;
+      border: 1px solid #2b3038;
+      background: #0b0d10;
+      image-rendering: pixelated;
+    }
+
+    /* ==========================================================================
+       Architecture Pillars — 3-Column Frosted Glass Cards
+       ========================================================================== */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pillar {
+      position: relative;
+      background: var(--glass-card);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 26px rgba(2, 119, 189, 0.1);
+      overflow: hidden;
+    }
+
+    .pillar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--aqua-sky) 0%, var(--aqua-cyan) 50%, var(--lime-bright) 100%);
+    }
+
     .pillar h3 {
-      font-size: 15px;
-      color: #14171c;
-      margin-bottom: 8px;
+      font-size: 15.5px;
+      color: var(--ink-primary);
+      margin-bottom: 9px;
+      letter-spacing: -0.01em;
     }
 
     .pillar p {
-      color: #4f5762;
+      color: var(--ink-secondary);
       font-size: 13px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .pillar ul {
       padding-left: 18px;
-      color: #3f4650;
+      color: #243b4d;
       font-size: 12.5px;
     }
 
     .pillar li {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    /* Matrix Tables */
+    /* ==========================================================================
+       Subsystem & Module Matrix Table
+       ========================================================================== */
     .matrix-wrap {
       overflow-x: auto;
-      border: 1px solid #c6cdd7;
-      border-radius: 8px;
-      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 28px rgba(2, 119, 189, 0.1);
     }
 
     table {
@@ -333,112 +787,216 @@
     }
 
     th {
-      background: linear-gradient(180deg, #eef1f5 0%, #d7dde6 100%);
-      color: #22262e;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(224, 245, 255, 0.94) 49%,
+        rgba(202, 236, 252, 0.92) 51%,
+        rgba(232, 249, 255, 0.95) 100%
+      );
+      color: #0b3c54;
       text-align: left;
-      padding: 9px 12px;
+      padding: 11px 14px;
       font-size: 11px;
-      border-bottom: 1px solid #aeb7c4;
+      border-bottom: 1px solid rgba(0, 180, 216, 0.34);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
     }
 
     td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #e2e6ec;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(140, 182, 208, 0.28);
       font-size: 12.5px;
       vertical-align: top;
-      color: #2c313a;
+      color: #1c3344;
     }
 
-    tr:nth-child(even) td {
-      background: #f9fafc;
+    tbody tr:nth-child(even) td {
+      background: rgba(232, 248, 255, 0.42);
     }
 
-    tr:last-child td {
+    tbody tr:hover td {
+      background: rgba(217, 249, 224, 0.42);
+    }
+
+    tbody tr:last-child td {
       border-bottom: none;
     }
 
-    /* Finish & Experience Band */
+    /* ==========================================================================
+       Two Signature Finishes — Interactive Tactile Cards
+       ========================================================================== */
     .finish-band {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .finish-card {
-      border-radius: 10px;
+      position: relative;
+      border-radius: 16px;
       padding: 24px;
-      border: 1px solid #c5cdd8;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .finish-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    .finish-card:hover {
+      transform: translateY(-2px);
     }
 
     .finish-card.black {
-      background: linear-gradient(180deg, #2b2f36 0%, #16181c 100%);
-      color: #f4f6f9;
-      border-color: #111316;
+      background: linear-gradient(155deg, #323a46 0%, #161a21 48%, #0a0c10 100%);
+      color: #f2f7fb;
+      border-color: #12151b;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 14px 32px rgba(14, 31, 45, 0.24);
+    }
+
+    .finish-card.black code {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+      box-shadow: none;
     }
 
     .finish-card.white {
-      background: linear-gradient(180deg, #ffffff 0%, #ebeff4 100%);
-      color: #16181c;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 248, 255, 0.92) 100%);
+      color: var(--ink-primary);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 12px 28px rgba(2, 119, 189, 0.12);
+    }
+
+    .finish-card.active {
+      border-color: var(--aqua-cyan);
+      box-shadow:
+        0 0 0 3px rgba(0, 180, 216, 0.28),
+        0 16px 34px rgba(2, 119, 189, 0.2);
+    }
+
+    .finish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
     }
 
     .finish-card h3 {
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 6px;
+      font-size: 19px;
+      font-weight: 400;
+    }
+
+    .finish-badge {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(148, 163, 184, 0.24);
+      color: inherit;
+      opacity: 0.8;
+    }
+
+    .finish-card.active .finish-badge {
+      background: linear-gradient(180deg, #bef264 0%, #65c928 100%);
+      color: #ffffff;
+      opacity: 1;
+      text-shadow: 0 -1px 0 rgba(24, 72, 4, 0.55);
+      box-shadow: 0 2px 8px rgba(101, 201, 40, 0.4);
     }
 
     .finish-card p {
       font-size: 13px;
-      opacity: 0.88;
+      opacity: 0.92;
     }
 
-    /* Spec Strip */
+    /* ==========================================================================
+       Specs Grid & Deployment CTA Banner
+       ========================================================================== */
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .spec {
-      background: #f7f9fb;
-      border: 1px solid #cfd6e0;
-      border-radius: 8px;
-      padding: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 248, 255, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
       text-align: center;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 8px 22px rgba(2, 119, 189, 0.1);
     }
 
     .spec-value {
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: bold;
-      color: #12151a;
+      color: #026aa7;
       margin-bottom: 4px;
     }
 
     .spec-label {
       font-size: 12px;
-      color: #5b6470;
+      color: var(--ink-secondary);
     }
 
     .cta-banner {
-      margin-top: 26px;
+      margin-top: 28px;
       text-align: center;
-      padding: 24px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #eef2f7 0%, #dfe6ef 100%);
-      border: 1px solid #c4cdd8;
+      padding: 26px 24px;
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse 460px 180px at 50% 0%, rgba(253, 224, 71, 0.28) 0%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 247, 255, 0.86) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 26px rgba(2, 119, 189, 0.12);
     }
 
     .cta-banner p {
-      color: #3c434d;
-      margin-bottom: 14px;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
       font-size: 14px;
     }
 
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Frosted Chrome Footer
+       ========================================================================== */
     footer {
-      background: linear-gradient(180deg, #eaedf2 0%, #d4dae3 100%);
-      border-top: 1px solid #b3bcc8;
+      background: linear-gradient(
+        180deg,
+        rgba(242, 250, 255, 0.92) 0%,
+        rgba(214, 238, 250, 0.9) 52%,
+        rgba(232, 248, 255, 0.94) 100%
+      );
+      border-top: 1px solid rgba(0, 180, 216, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
       padding: 18px 36px;
       display: flex;
       justify-content: space-between;
@@ -446,9 +1004,13 @@
       flex-wrap: wrap;
       gap: 12px;
       font-size: 12px;
-      color: #4f5762;
+      color: var(--ink-secondary);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
+    /* ==========================================================================
+       Responsive Rules (Preserving <= 820px Image Behavior)
+       ========================================================================== */
     @media (max-width: 820px) {
       .pillars,
       .finish-band,
@@ -463,11 +1025,36 @@
         width: 100%;
         object-fit: contain;
       }
+
+      .section {
+        padding: 36px 20px;
+      }
+
+      .hero {
+        padding: 40px 20px 44px;
+      }
+
+      footer {
+        padding: 16px 20px;
+        justify-content: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Luminous Frutiger Aero Floating Bokeh Spheres (Pure CSS) -->
+  <div class="aero-bokeh" aria-hidden="true">
+    <span class="bubble b1"></span>
+    <span class="bubble warm b2"></span>
+    <span class="bubble lime b3"></span>
+    <span class="bubble b4"></span>
+    <span class="bubble warm b5"></span>
+    <span class="bubble lime b6"></span>
+  </div>
+
   <div class="page-shell">
+    <!-- Sticky Frosted Aero Glass Topbar -->
     <header class="topbar">
       <a href="#top" class="brand">
         <img src="rcs/icon.png" alt="NanoCore" />
@@ -482,6 +1069,7 @@
       </nav>
     </header>
 
+    <!-- Hero Section -->
     <section class="hero" id="top">
       <div class="hero-mark">PortalPlayer PP502x Co-Emulation Engine</div>
       <h1>NanoCore</h1>
@@ -494,20 +1082,29 @@
         <a class="aqua-btn silver" href="#architecture">Under the Hood</a>
       </div>
 
-      <div class="stage-frame">
-        <img src="rcs/3.png" alt="RetailOS audio playback on NanoCore" />
-        <div class="stage-caption">RetailOS Audio Playback · DMA, I2S &amp; WM8975 Codec Path</div>
+      <div class="stage-wrap">
+        <div class="stage-frame finish-white" id="hero-stage">
+          <img src="rcs/3.png" alt="RetailOS audio playback on NanoCore" />
+          <div class="stage-caption">RetailOS Audio Playback · DMA, I2S &amp; WM8975 Codec Path</div>
+        </div>
+        <div class="stage-reflection" aria-hidden="true"></div>
       </div>
     </section>
 
+    <!-- Gallery Section -->
     <section class="section" id="gallery">
       <div class="section-header">
         <h2>Hardware States Captured Live</h2>
         <p>Ordered across Doom execution, Apple boot ROM handoff, retail audio playback, diagnostics, and Rockbox bring-up.</p>
       </div>
 
-      <div class="showcase-strip">
-        <figure class="showcase-item">
+      <div class="gallery-controls" aria-label="Gallery scroll controls">
+        <button type="button" class="scroll-arrow" id="gallery-prev" aria-label="Scroll gallery left">&#8249;</button>
+        <button type="button" class="scroll-arrow" id="gallery-next" aria-label="Scroll gallery right">&#8250;</button>
+      </div>
+
+      <div class="showcase-strip" id="gallery-strip">
+        <figure class="showcase-item" tabindex="0">
           <img src="rcs/6.png" alt="Doom running in Rockbox" loading="lazy" />
           <figcaption class="showcase-meta">
             <span class="showcase-title">DOOM (Rockbox)</span>
@@ -515,7 +1112,7 @@
           </figcaption>
         </figure>
 
-        <figure class="showcase-item">
+        <figure class="showcase-item" tabindex="0">
           <img src="rcs/1.png" alt="Apple logo booting" loading="lazy" />
           <figcaption class="showcase-meta">
             <span class="showcase-title">Apple Boot ROM</span>
@@ -523,7 +1120,7 @@
           </figcaption>
         </figure>
 
-        <figure class="showcase-item">
+        <figure class="showcase-item" tabindex="0">
           <img src="rcs/3.png" alt="Music playing in RetailOS" loading="lazy" />
           <figcaption class="showcase-meta">
             <span class="showcase-title">RetailOS Playback</span>
@@ -531,7 +1128,7 @@
           </figcaption>
         </figure>
 
-        <figure class="showcase-item">
+        <figure class="showcase-item" tabindex="0">
           <img src="rcs/2.png" alt="RetailOS booting" loading="lazy" />
           <figcaption class="showcase-meta">
             <span class="showcase-title">RetailOS Init</span>
@@ -539,7 +1136,7 @@
           </figcaption>
         </figure>
 
-        <figure class="showcase-item">
+        <figure class="showcase-item" tabindex="0">
           <img src="rcs/4.png" alt="iPod Diagnostics" loading="lazy" />
           <figcaption class="showcase-meta">
             <span class="showcase-title">Diagnostics Suite</span>
@@ -547,7 +1144,7 @@
           </figcaption>
         </figure>
 
-        <figure class="showcase-item">
+        <figure class="showcase-item" tabindex="0">
           <img src="rcs/5.png" alt="Rockbox booting" loading="lazy" />
           <figcaption class="showcase-meta">
             <span class="showcase-title">Rockbox Loader</span>
@@ -557,7 +1154,8 @@
       </div>
     </section>
 
-    <section class="section" id="architecture">
+    <!-- Under the Hood Section -->
+    <section class="section tinted" id="architecture">
       <div class="section-header">
         <h2>Under the Hood</h2>
         <p>Asymmetric dual-core emulation built to solve concurrency, aliasing, timing drift, and trampoline interrupts in software.</p>
@@ -596,6 +1194,7 @@
       </div>
     </section>
 
+    <!-- Subsystems Section -->
     <section class="section" id="subsystems">
       <div class="section-header">
         <h2>Subsystem &amp; Module Matrix</h2>
@@ -647,24 +1246,32 @@
       </div>
     </section>
 
-    <section class="section" id="finishes">
+    <!-- Finishes Section -->
+    <section class="section tinted" id="finishes">
       <div class="section-header">
         <h2>Two Signature Finishes</h2>
         <p>Configurable shell presentation via <code>pref.nc</code> without altering guest memory layout.</p>
       </div>
 
       <div class="finish-band">
-        <div class="finish-card black">
-          <h3>Black</h3>
+        <div class="finish-card black" data-finish="black" role="button" tabindex="0" aria-pressed="false">
+          <div class="finish-head">
+            <h3>Black</h3>
+            <span class="finish-badge">Preview Bezel</span>
+          </div>
           <p>Anodized piano-black presentation (<code>colour=black</code>) paired with the native 176x132 LCD canvas.</p>
         </div>
-        <div class="finish-card white">
-          <h3>White</h3>
+        <div class="finish-card white active" data-finish="white" role="button" tabindex="0" aria-pressed="true">
+          <div class="finish-head">
+            <h3>White</h3>
+            <span class="finish-badge">Active on Stage</span>
+          </div>
           <p>Classic launch-era white finish (<code>colour=white</code>) preserving identical click-wheel and button geometry.</p>
         </div>
       </div>
     </section>
 
+    <!-- Specs Section -->
     <section class="section" id="specs">
       <div class="section-header">
         <h2>Specifications &amp; Deployment</h2>
@@ -692,13 +1299,156 @@
 
       <div class="cta-banner">
         <p>Supply <code>rom.bin</code>, <code>osos.fw</code>, and <code>rsrc.fw</code> under <code>firmware/</code>, then launch with <code>python3 main.py --no-trace</code>.</p>
-        <a class="aqua-btn" href="#top">Back to Top</a>
+        <div class="cta-actions">
+          <button type="button" class="aqua-btn lime" id="copy-cmd-btn">Copy Command</button>
+          <a class="aqua-btn" href="#top">Back to Top</a>
+        </div>
       </div>
     </section>
 
+    <!-- Footer -->
     <footer>
-      <span>NanoCore · iPod nano Hardware Emulator</span>
+      <span>NanoCore · iPod nano 1G Hardware Emulator</span>
+      <span>Unicorn Engine · Pygame · Python</span>
     </footer>
   </div>
+
+  <!-- Frosted Glass Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <div>
+          <div class="lightbox-title" id="lightbox-title"></div>
+          <div class="lightbox-sub" id="lightbox-sub"></div>
+        </div>
+        <button type="button" class="aqua-btn silver" id="lightbox-close">Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Gallery horizontal scroll buttons
+      const strip = document.getElementById("gallery-strip");
+      const prevBtn = document.getElementById("gallery-prev");
+      const nextBtn = document.getElementById("gallery-next");
+
+      if (strip && prevBtn && nextBtn) {
+        prevBtn.addEventListener("click", function () {
+          strip.scrollBy({ left: -340, behavior: "smooth" });
+        });
+        nextBtn.addEventListener("click", function () {
+          strip.scrollBy({ left: 340, behavior: "smooth" });
+        });
+      }
+
+      // 2. Frosted-glass lightbox for gallery figures
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxSub = document.getElementById("lightbox-sub");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      function openLightbox(figure) {
+        const img = figure.querySelector("img");
+        const title = figure.querySelector(".showcase-title");
+        const sub = figure.querySelector(".showcase-sub");
+        if (!img || !lightbox) return;
+        lightboxImg.src = img.getAttribute("src");
+        lightboxImg.alt = img.getAttribute("alt") || "";
+        lightboxTitle.textContent = title ? title.textContent : "";
+        lightboxSub.textContent = sub ? sub.textContent : "";
+        lightbox.classList.add("open");
+      }
+
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove("open");
+      }
+
+      document.querySelectorAll(".showcase-item").forEach(function (figure) {
+        figure.addEventListener("click", function () {
+          openLightbox(figure);
+        });
+        figure.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(figure);
+          }
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+      }
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      // 3. Live Hero Bezel Finish Toggle (Black / White)
+      const heroStage = document.getElementById("hero-stage");
+      const finishCards = document.querySelectorAll(".finish-card[data-finish]");
+
+      function setFinish(finish) {
+        if (!heroStage) return;
+        heroStage.classList.remove("finish-white", "finish-black");
+        heroStage.classList.add(finish === "black" ? "finish-black" : "finish-white");
+
+        finishCards.forEach(function (card) {
+          const isActive = card.dataset.finish === finish;
+          card.classList.toggle("active", isActive);
+          card.setAttribute("aria-pressed", isActive ? "true" : "false");
+          const badge = card.querySelector(".finish-badge");
+          if (badge) {
+            badge.textContent = isActive ? "Active on Stage" : "Preview Bezel";
+          }
+        });
+      }
+
+      finishCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          setFinish(card.dataset.finish);
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setFinish(card.dataset.finish);
+          }
+        });
+      });
+
+      // 4. Copy Launch Command (iframe-safe execCommand)
+      const copyBtn = document.getElementById("copy-cmd-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const cmd = "python3 main.py --no-trace";
+          const textarea = document.createElement("textarea");
+          textarea.value = cmd;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand("copy");
+            copyBtn.textContent = "Copied!";
+          } catch (err) {
+            copyBtn.textContent = "Copy Failed";
+          }
+          document.body.removeChild(textarea);
+          setTimeout(function () {
+            copyBtn.textContent = "Copy Command";
+          }, 1800);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

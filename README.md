@@ -46,7 +46,7 @@ python3 main.py
 ## Why NanoCore?
 
 - Actually has a UI, click-wheel controls, audio, and a CLI wiki instead of just raw register dumps
-- Boots the REAL retailOS, Rockbox and iPodLinux that are on REAL iPod Nanos
+- Boots the REAL retailOS, Rockbox and iPodLinux that are on REAL iPod Nanos (ipodlinux is a fork called linux4nano, read about it [here!](https://github.com/thecosmosinity/linux4nano)
 - Supports real audio output (including WAV capture) and configurable volume (`--volume`)
 - Actively iterated on with tagged releases
 - Quite frankly, the ONLY iPod nano 1st generation emulator

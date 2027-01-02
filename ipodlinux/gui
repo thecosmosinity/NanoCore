@@ -1,0 +1,20 @@
+#!/bin/sh
+# NanoCore's stand-in for podzilla. Keys arrive as letters: MENU=m PREV=w NEXT=f PLAY=d, SELECT=Enter.
+while true; do
+  echo
+  echo "== NanoCore iPL =="
+  echo "Press a button,"
+  echo "then SELECT:"
+  echo " MENU  system info"
+  echo " PLAY  processes"
+  echo " NEXT  list files"
+  echo " PREV  memory"
+  read key || exit 0
+  case "$key" in
+    *m*) uname -sr; date ;;
+    *d*) ps ;;
+    *f*) ls / ;;
+    *w*) free ;;
+    *) echo "pick a button first" ;;
+  esac
+done

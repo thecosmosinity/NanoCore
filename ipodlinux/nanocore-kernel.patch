@@ -1,0 +1,442 @@
+diff --git a/arch/armnommu/Makefile b/arch/armnommu/Makefile
+index df676f67..6289c988 100644
+--- a/arch/armnommu/Makefile
++++ b/arch/armnommu/Makefile
+@@ -29,8 +29,8 @@ AFLAGS += -DNO_MM
+ # Select CPU dependent flags.  Note that order of declaration is important;
+ # the options further down the list override previous items.
+ #
+-apcs-$(CONFIG_CPU_26)		:=-mapcs-26 -mcpu=arm3 -Os
+-apcs-$(CONFIG_CPU_32)		:=-mapcs-32
++apcs-$(CONFIG_CPU_26)		:= -mcpu=arm3 -Os
++apcs-$(CONFIG_CPU_32)		:=
+ 
+ arch-$(CONFIG_CPU_32v3)		:=-march=armv3
+ arch-$(CONFIG_CPU_32v4)		:=-march=armv4
+@@ -57,10 +57,10 @@ LINKFLAGS	+= -EB
+ LDFLAGS		+= -EB
+ endif
+ 
+-CFLAGS		+= $(apcs-y) $(arch-y) $(tune-y) -malignment-traps -msoft-float
++CFLAGS		+= $(apcs-y) $(arch-y) $(tune-y)  -msoft-float
+ AFLAGS		+= $(apcs-y) $(proc-y) -msoft-float
+ 
+-LIBGCC		:= $(shell $(CC) $(CFLAGS) --print-libgcc-file-name)
++LIBGCC		:=
+ 
+ ifeq ($(CONFIG_CPU_26),y)
+ PROCESSOR	 = armo
+diff --git a/arch/armnommu/kernel/entry-armv.S b/arch/armnommu/kernel/entry-armv.S
+index 431e2740..c1411c34 100644
+--- a/arch/armnommu/kernel/entry-armv.S
++++ b/arch/armnommu/kernel/entry-armv.S
+@@ -1772,7 +1772,7 @@ ENTRY(__switch_to)
+ 		msr	spsr, ip			@ Save tasks CPSR into SPSR for this return
+ 		ldmfd	sp!, {r4 - sl, fp, pc}^		@ Load all regs saved previously
+ 
+-		.section ".text.init",#alloc,#execinstr
++		.section ".text.init","ax"
+ /*
+  * Vector stubs.  NOTE that we only align 'vector_IRQ' to a cache line boundary,
+  * and we rely on each stub being exactly 48 (1.5 cache lines) in size.  This
+diff --git a/arch/armnommu/kernel/head-arm-ipod.S b/arch/armnommu/kernel/head-arm-ipod.S
+index 758e32ba..57962e5a 100644
+--- a/arch/armnommu/kernel/head-arm-ipod.S
++++ b/arch/armnommu/kernel/head-arm-ipod.S
+@@ -14,7 +14,7 @@
+  *      CPSR            = 0b1101_0011 ; not IRQ, no FIQ, SVC mode
+  *      PC              = 0x0
+  */
+-	.section ".text.init",#alloc,#execinstr
++	.section ".text.init","ax"
+ 	.type   stext, #function
+ ENTRY(stext)
+ 	mov     r0, #0xd3
+diff --git a/arch/armnommu/kernel/io.c b/arch/armnommu/kernel/io.c
+index 34d6a867..98ceadec 100644
+--- a/arch/armnommu/kernel/io.c
++++ b/arch/armnommu/kernel/io.c
+@@ -12,8 +12,8 @@ void _memcpy_fromio(void * to, unsigned long from, size_t count)
+ 	while (count) {
+ 		count--;
+ 		*(char *) to = readb(from);
+-		((char *) to)++;
+-		from++;
++		to = (char *) to + 1;
++		from = (char *) from + 1;
+ 	}
+ }
+ 
+@@ -26,8 +26,8 @@ void _memcpy_toio(unsigned long to, const void * from, size_t count)
+ 	while (count) {
+ 		count--;
+ 		writeb(*(char *) from, to);
+-		((char *) from)++;
+-		to++;
++		from = (const char *) from + 1;
++		to = (char *) to + 1;
+ 	}
+ }
+ 
+@@ -40,7 +40,7 @@ void _memset_io(unsigned long dst, int c, size_t count)
+ 	while (count) {
+ 		count--;
+ 		writeb(c, dst);
+-		dst++;
++		dst = (char *) dst + 1;
+ 	}
+ }
+ 
+diff --git a/arch/armnommu/kernel/setup.c b/arch/armnommu/kernel/setup.c
+index bddca3b7..de2f2145 100644
+--- a/arch/armnommu/kernel/setup.c
++++ b/arch/armnommu/kernel/setup.c
+@@ -94,7 +94,7 @@ unsigned char aux_device_present;
+ char elf_platform[ELF_PLATFORM_SIZE];
+ char saved_command_line[COMMAND_LINE_SIZE];
+ 
+-static struct meminfo meminfo __initdata = { 0, };
++struct meminfo meminfo __initdata = { 0, };
+ static struct proc_info_item proc_info;
+ static const char *machine_name;
+ static char command_line[COMMAND_LINE_SIZE] = "root=/dev/rom0";
+diff --git a/arch/armnommu/lib/Makefile b/arch/armnommu/lib/Makefile
+index e47f170f..f2357d9f 100644
+--- a/arch/armnommu/lib/Makefile
++++ b/arch/armnommu/lib/Makefile
+@@ -8,7 +8,8 @@ USE_STANDARD_AS_RULE := true
+ 
+ L_TARGET	:= lib.a
+ 
+-obj-y		:= backtrace.o changebit.o csumipv6.o csumpartial.o   \
++obj-y		:= gccdiv.o
++obj-y		+= backtrace.o changebit.o csumipv6.o csumpartial.o   \
+ 		   csumpartialcopy.o csumpartialcopyuser.o clearbit.o \
+ 		   copy_page.o delay.o findbit.o memchr.o memcpy.o    \
+ 		   memset.o memzero.o setbit.o strncpy_from_user.o    \
+diff --git a/arch/armnommu/lib/gccdiv.c b/arch/armnommu/lib/gccdiv.c
+new file mode 100644
+index 00000000..48936ab2
+--- /dev/null
++++ b/arch/armnommu/lib/gccdiv.c
+@@ -0,0 +1,26 @@
++/* Integer division for a modern gcc building old-ABI code: its libgcc cannot be linked in. */
++static unsigned int divmod(unsigned int n, unsigned int d, unsigned int *rem)
++{
++	unsigned int q = 0, r = 0;
++	int i;
++	if (d)
++		for (i = 31; i >= 0; i--) {
++			r = (r << 1) | ((n >> i) & 1);
++			if (r >= d) { r -= d; q |= 1u << i; }
++		}
++	*rem = r;
++	return q;
++}
++unsigned int __udivsi3(unsigned int n, unsigned int d) { unsigned int r; return divmod(n, d, &r); }
++unsigned int __umodsi3(unsigned int n, unsigned int d) { unsigned int r; divmod(n, d, &r); return r; }
++int __divsi3(int n, int d)
++{
++	unsigned int r, q = divmod(n < 0 ? -(unsigned)n : n, d < 0 ? -(unsigned)d : d, &r);
++	return (n < 0) != (d < 0) ? -q : q;
++}
++int __modsi3(int n, int d)
++{
++	unsigned int r;
++	divmod(n < 0 ? -(unsigned)n : n, d < 0 ? -(unsigned)d : d, &r);
++	return n < 0 ? -r : r;
++}
+diff --git a/arch/armnommu/lib/io.c b/arch/armnommu/lib/io.c
+index 198633ed..aee91d6f 100644
+--- a/arch/armnommu/lib/io.c
++++ b/arch/armnommu/lib/io.c
+@@ -12,8 +12,8 @@ void _memcpy_fromio(void * to, unsigned long from, size_t count)
+ 	while (count) {
+ 		count--;
+ 		*(char *) to = readb(from);
+-		((char *) to)++;
+-		from++;
++		to = (char *) to + 1;
++		from = (const char *) from + 1;
+ 	}
+ }
+ 
+@@ -26,8 +26,8 @@ void _memcpy_toio(unsigned long to, const void * from, size_t count)
+ 	while (count) {
+ 		count--;
+ 		writeb(*(char *) from, to);
+-		((char *) from)++;
+-		to++;
++		from = (char *) from + 1;
++		to = (char *) to + 1;
+ 	}
+ }
+ 
+@@ -40,7 +40,7 @@ void _memset_io(unsigned long dst, int c, size_t count)
+ 	while (count) {
+ 		count--;
+ 		writeb(c, dst);
+-		dst++;
++		dst = (char *) dst + 1;
+ 	}
+ }
+ 
+diff --git a/arch/armnommu/lib/memcpy.S b/arch/armnommu/lib/memcpy.S
+index 50ec6319..a8e887d0 100644
+--- a/arch/armnommu/lib/memcpy.S
++++ b/arch/armnommu/lib/memcpy.S
+@@ -29,8 +29,8 @@
+  * Prototype: void memcpy(void *to,const void *from,unsigned long n);
+  * ARM3: cant use memcopy here!!!
+  */
+-ENTRY(memcpy)
+-ENTRY(memmove)
++ENTRY(__memcpy_raw)
++ENTRY(__memmove_raw)
+ 		ENTER
+ 		cmp	r1, r0
+ 		bcc	19f
+@@ -316,3 +316,13 @@ ENTRY(memmove)
+ 		b	24b
+ 
+ 		.align
++
++@ Modern gcc relies on these returning their first argument; the routines above do not.
++ENTRY(memcpy)
++	stmfd	sp!, {r0, lr}
++	bl	__memcpy_raw
++	ldmfd	sp!, {r0, pc}
++ENTRY(memmove)
++	stmfd	sp!, {r0, lr}
++	bl	__memmove_raw
++	ldmfd	sp!, {r0, pc}
+diff --git a/arch/armnommu/lib/memset.S b/arch/armnommu/lib/memset.S
+index a1795f59..f15d9be7 100644
+--- a/arch/armnommu/lib/memset.S
++++ b/arch/armnommu/lib/memset.S
+@@ -28,7 +28,7 @@
+  * memzero again.
+  */
+ 
+-ENTRY(memset)
++ENTRY(__memset_raw)
+ 	ands	r3, r0, #3		@ 1 unaligned?
+ 	bne	1b			@ 1
+ /*
+@@ -78,3 +78,9 @@ ENTRY(memset)
+ 	tst	r2, #1
+ 	strneb	r1, [r0], #1
+ 	RETINSTR(mov,pc,lr)
++
++@ Modern gcc relies on these returning their first argument; the routines above do not.
++ENTRY(memset)
++	stmfd	sp!, {r0, lr}
++	bl	__memset_raw
++	ldmfd	sp!, {r0, pc}
+diff --git a/arch/armnommu/mach-ipod/pcf50605.c b/arch/armnommu/mach-ipod/pcf50605.c
+index 942319ae..9dfb5bda 100644
+--- a/arch/armnommu/mach-ipod/pcf50605.c
++++ b/arch/armnommu/mach-ipod/pcf50605.c
+@@ -51,6 +51,10 @@ static void pcf_get_rtc(struct rtc_time *tm)
+ 	tm->tm_mon = pcf_rtc_readbyte(0xf);
+ 	tm->tm_year = pcf_rtc_readbyte(0x10);
+ 
++	BCD_TO_BIN(tm->tm_sec);
++	BCD_TO_BIN(tm->tm_min);
++	BCD_TO_BIN(tm->tm_hour);
++	BCD_TO_BIN(tm->tm_year);
+ 	BCD_TO_BIN(tm->tm_mday);
+ 	BCD_TO_BIN(tm->tm_mon);
+ 
+diff --git a/arch/armnommu/mm/init.c b/arch/armnommu/mm/init.c
+index c4bd69fc..8645065b 100644
+--- a/arch/armnommu/mm/init.c
++++ b/arch/armnommu/mm/init.c
+@@ -58,7 +58,7 @@ extern unsigned int _ramstart;
+  * The sole use of this is to pass memory configuration
+  * data from paging_init to mem_init.
+  */
+-static struct meminfo meminfo __initdata = { 0, };
++extern struct meminfo meminfo;
+ 
+ /*
+  * empty_zero_page is a special page that is used for
+diff --git a/arch/armnommu/mm/proc-arm6,7.S b/arch/armnommu/mm/proc-arm6,7.S
+index d18d1588..e6a58ca8 100644
+--- a/arch/armnommu/mm/proc-arm6,7.S
++++ b/arch/armnommu/mm/proc-arm6,7.S
+@@ -598,7 +598,7 @@ cpu_w90n740_name:
+ 
+                 .align
+ 
+-		.section ".text.init", #alloc, #execinstr
++		.section ".text.init", "ax"
+ 
+ __arm6_setup:	mov	r0, #F_BIT | I_BIT | SVC_MODE
+ 		msr	cpsr_c, r0
+@@ -842,7 +842,7 @@ cpu_arm6_info:
+ cpu_arm610_info:
+ 		.long	cpu_armvlsi_name
+ 		.long	cpu_arm610_name
+-		.size	cpu_arm610_info, . - cpu_Arm610_info
++		.size	cpu_arm610_info, . - cpu_arm610_info
+ 
+ 		.type	cpu_arm7_info, #object
+ cpu_arm7_info:
+@@ -947,7 +947,7 @@ cpu_elf_name:	.asciz	"v3"
+ 		.size	cpu_elf_name, . - cpu_elf_name
+ 
+ 		.align
+-		.section ".proc.info", #alloc, #execinstr
++		.section ".proc.info", "ax"
+ 
+ 		.type	__lpc_proc_info, #object
+ __lpc_proc_info:
+diff --git a/fs/proc/array.c b/fs/proc/array.c
+index 542c40a5..209cc9aa 100644
+--- a/fs/proc/array.c
++++ b/fs/proc/array.c
+@@ -250,14 +250,11 @@ static inline char * task_mem(struct mm_struct *mm, char *buffer)
+ 		}
+ 	}
+ 	
+-	((atomic_read(&mm->mm_count) > 1) ? sbytes : bytes)
++	*((atomic_read(&mm->mm_count) > 1) ? &sbytes : &bytes)
+ 			+= ksize(mm);
+-	(current->fs && atomic_read(&current->fs->count) > 1 ? sbytes : bytes)
+-			+= ksize(current->fs);
+-	(current->files && atomic_read(&current->files->count) > 1 ? sbytes : bytes)
+-			+= ksize(current->files);
+-	(current->sig && atomic_read(&current->sig->count) > 1 ? sbytes : bytes)
+-			+= ksize(current->sig);
++	*((current->fs && atomic_read(&current->fs->count) > 1 ? &sbytes : &bytes)) += ksize(current->fs);
++	*((current->files && atomic_read(&current->files->count) > 1 ? &sbytes : &bytes)) += ksize(current->files);
++	*((current->sig && atomic_read(&current->sig->count) > 1 ? &sbytes : &bytes)) += ksize(current->sig);
+ 	bytes += ksize(current); /* includes kernel stack */
+ 
+ 	buffer += sprintf(buffer,
+diff --git a/include/asm-armnommu/proc-armv/processor.h b/include/asm-armnommu/proc-armv/processor.h
+index 290fa98c..4068f2a8 100644
+--- a/include/asm-armnommu/proc-armv/processor.h
++++ b/include/asm-armnommu/proc-armv/processor.h
+@@ -53,7 +53,7 @@ struct context_save_struct {
+ 	if (current->personality & ADDR_LIMIT_32BIT)			 \
+ 		regs->ARM_cpsr = USR_MODE;				 \
+ 	else								 \
+-		regs->ARM_cpsr = USR26_MODE;				 \
++		regs->ARM_cpsr = USR_MODE;				 \
+ 	regs->ARM_pc = pc;		/* pc */			 \
+ 	regs->ARM_sp = sp;		/* sp */			 \
+ 	regs->ARM_r2 = stack[2];	/* r2 (envp) */			 \
+diff --git a/include/asm-armnommu/proc-armv/system.h b/include/asm-armnommu/proc-armv/system.h
+index 53e70e2d..be5ea015 100644
+--- a/include/asm-armnommu/proc-armv/system.h
++++ b/include/asm-armnommu/proc-armv/system.h
+@@ -201,12 +201,12 @@ extern __inline__ unsigned long __xchg(unsigned long x, volatile void *ptr, int
+ 			break;
+ #else
+ 		case 1:	__asm__ __volatile__ ("swpb %0, %1, [%2]"
+-					: "=r" (ret)
++					: "=&r" (ret)
+ 					: "r" (x), "r" (ptr)
+ 					: "memory");
+ 			break;
+ 		case 4:	__asm__ __volatile__ ("swp %0, %1, [%2]"
+-					: "=r" (ret)
++					: "=&r" (ret)
+ 					: "r" (x), "r" (ptr)
+ 					: "memory");
+ 			break;
+diff --git a/include/asm-armnommu/uaccess.h b/include/asm-armnommu/uaccess.h
+index 45bbf148..f3668ccd 100644
+--- a/include/asm-armnommu/uaccess.h
++++ b/include/asm-armnommu/uaccess.h
+@@ -211,9 +211,9 @@ do {									\
+ 	case 2:	__get_user_asm_half(x,ptr,retval);	break;		\
+ 	case 4:	__get_user_asm_word(x,ptr,retval);	break;		\
+ 	case 8: {							\
+-		typeof(*(ptr)) __gu_val;				\
+-		memcpy(&__gu_val, ptr, sizeof(__gu_val));		\
+-		(x) = __gu_val;						\
++		unsigned long long __gu_v8;				\
++		memcpy(&__gu_v8, ptr, sizeof(__gu_v8));		\
++		(x) = __gu_v8;						\
+ 		} break;						\
+ 	default: (x) = __get_user_bad();				\
+ 	}								\
+diff --git a/include/asm-armnommu/unaligned.h b/include/asm-armnommu/unaligned.h
+index 63405425..214319a2 100644
+--- a/include/asm-armnommu/unaligned.h
++++ b/include/asm-armnommu/unaligned.h
+@@ -63,7 +63,7 @@ extern int __bug_unaligned_x(void *ptr);
+ 
+ #define get_unaligned(ptr)					\
+ 	({							\
+-		__typeof__(*(ptr)) __v;				\
++		__typeof__(((void)0, *(ptr))) __v;				\
+ 		__u8 *__p = (__u8 *)(ptr);			\
+ 		switch (sizeof(*(ptr))) {			\
+ 		case 1:	__v = *(ptr);			break;	\
+diff --git a/include/net/icmp.h b/include/net/icmp.h
+index 460cb2c3..ec19c656 100644
+--- a/include/net/icmp.h
++++ b/include/net/icmp.h
+@@ -30,6 +30,8 @@ struct icmp_err {
+ };
+ 
+ extern struct icmp_err icmp_err_convert[];
++struct icmp_mib;
++#include <net/snmp.h>
+ extern struct icmp_mib icmp_statistics[NR_CPUS*2];
+ #define ICMP_INC_STATS(field)		SNMP_INC_STATS(icmp_statistics, field)
+ #define ICMP_INC_STATS_BH(field)	SNMP_INC_STATS_BH(icmp_statistics, field)
+diff --git a/include/net/ipv6.h b/include/net/ipv6.h
+index 4d5f3db6..83ff0b40 100644
+--- a/include/net/ipv6.h
++++ b/include/net/ipv6.h
+@@ -112,7 +112,9 @@ extern int sysctl_ipv6_bindv6only_restriction;
+ extern int sysctl_mld_max_msf;
+ 
+ /* mib */
+-extern struct ipv6_mib		ipv6_statistics[NR_CPUS*2];
++struct ipv6_mib;
++#include <net/snmp.h>
++extern struct ipv6_mib ipv6_statistics[NR_CPUS*2];
+ #define IP6_INC_STATS(idev,field)	({if (idev) \
+ 						SNMP_INC_STATS(idev->stats.ipv6, field); \
+ 					  SNMP_INC_STATS(ipv6_statistics, field);})
+@@ -122,7 +124,9 @@ extern struct ipv6_mib		ipv6_statistics[NR_CPUS*2];
+ #define IP6_INC_STATS_USER(idev,field) 	({if (idev) \
+ 						SNMP_INC_STATS(idev->stats.ipv6, field); \
+ 					SNMP_INC_STATS_USER(ipv6_statistics, field);})
+-extern struct icmpv6_mib	icmpv6_statistics[NR_CPUS*2];
++struct icmpv6_mib;
++#include <net/snmp.h>
++extern struct icmpv6_mib icmpv6_statistics[NR_CPUS*2];
+ #define ICMP6_INC_STATS(idev,field)	({if (idev) \
+ 						SNMP_INC_STATS(idev->stats.icmpv6, field); \
+ 					SNMP_INC_STATS(icmpv6_statistics, field);})
+@@ -132,7 +136,9 @@ extern struct icmpv6_mib	icmpv6_statistics[NR_CPUS*2];
+ #define ICMP6_INC_STATS_USER(idev,field) ({if (idev) \
+ 						SNMP_INC_STATS(idev->stats.icmpv6, field); \
+ 					SNMP_INC_STATS_USER(icmpv6_statistics, field);})
+-extern struct udp_mib		udp_stats_in6[NR_CPUS*2];
++struct udp_mib;
++#include <net/snmp.h>
++extern struct udp_mib udp_stats_in6[NR_CPUS*2];
+ #define UDP6_INC_STATS(field)		SNMP_INC_STATS(udp_stats_in6, field)
+ #define UDP6_INC_STATS_BH(field)	SNMP_INC_STATS_BH(udp_stats_in6, field)
+ #define UDP6_INC_STATS_USER(field) 	SNMP_INC_STATS_USER(udp_stats_in6, field)
+diff --git a/init/do_mounts.c b/init/do_mounts.c
+index 5e12d928..782d7832 100644
+--- a/init/do_mounts.c
++++ b/init/do_mounts.c
+@@ -51,7 +51,7 @@ static int __initdata mount_initrd = 0;
+ int __initdata rd_doload;	/* 1 = load RAM disk, 0 = don't load */
+ 
+ int root_mountflags = MS_RDONLY | MS_VERBOSE;
+-static char root_device_name[64];
++char root_device_name[64];
+ 
+ /* this is initialized in init/main.c */
+ kdev_t ROOT_DEV;
